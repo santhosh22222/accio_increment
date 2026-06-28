@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A clean signup form page with validated inputs for account creation.">
+  <meta name="theme-color" content="#000000">
+  <title>Signup Form Project</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0b0b0b;
+      --text: #f5f5f5;
+      --muted: #c9c9c9;
+      --line: rgba(255,255,255,0.58);
+      --line-strong: rgba(255,255,255,0.9);
+      --button-bg: #efefef;
+      --button-text: #1a1a1a;
+      --focus: #ffffff;
+      --error: #ff7b7b;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.875rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -3rem;
+      background: #fff;
+      color: #000;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      z-index: 100;
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    .page {
+      width: min(100%, 980px);
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 2rem;
+    }
+
+    header {
+      margin-bottom: 1.5rem;
+    }
+
+    .eyebrow {
+      font-size: 0.875rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 400;
+      margin: 0 0 0.75rem;
+    }
+
+    .intro {
+      max-width: 44rem;
+      color: var(--muted);
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    main {
+      padding-top: 0.5rem;
+    }
+
+    .form-shell {
+      max-width: 760px;
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    label, legend {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"] {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      color: var(--text);
+      padding: 0.2rem 0 0.7rem;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input::placeholder { color: rgba(255,255,255,0.75); }
+
+    input:focus {
+      border-bottom-color: var(--line-strong);
+      box-shadow: 0 1px 0 0 var(--focus);
+    }
+
+    fieldset {
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 0.2rem;
+    }
+
+    .choice,
+    .agree {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      accent-color: #ffffff;
+      width: 1rem;
+      height: 1rem;
+      margin: 0;
+    }
+
+    .actions {
+      margin-top: 1rem;
+    }
+
+    button[type="submit"] {
+      min-width: 132px;
+      border: 1px solid transparent;
+      background: var(--button-bg);
+      color: var(--button-text);
+      padding: 0.85rem 1.6rem;
+      font-size: 1rem;
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover,
+    button[type="submit"]:focus-visible {
+      background: #ffffff;
+    }
+
+    input:invalid:focus,
+    input:user-invalid {
+      border-bottom-color: var(--error);
+      box-shadow: 0 1px 0 0 var(--error);
+    }
+
+    footer {
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding-top: 1rem;
+    }
+
+    footer nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.4rem;
+    }
+
+    @media (max-width: 640px) {
+      .page { padding-top: 2rem; }
+      .options { gap: 1rem; flex-direction: column; align-items: flex-start; }
+      button[type="submit"] { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="page">
+    <header>
+      <p class="eyebrow">Create account</p>
+      <h1>Signup</h1>
+      <p class="intro">Register with your details to access the platform. All fields are required, and the form includes built-in browser validation for a smoother signup experience.</p>
+    </header>
+
+    <main id="main-content">
+      <section class="form-shell" aria-labelledby="signup-form-title">
+        <h2 id="signup-form-title" class="sr-only" style="position:absolute;left:-9999px;">Signup form</h2>
+        <form action="#" method="post">
+          <div class="field">
+            <label for="full-name">Full Name</label>
+            <input id="full-name" name="fullName" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+
+          <div class="field">
+            <label for="confirm-password">Confirm Password</label>
+            <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+
+          <div class="field">
+            <label for="dob">Date of Birth</label>
+            <input id="dob" name="dob" type="date" required>
+          </div>
+
+          <fieldset>
+            <legend>Occupation</legend>
+            <div class="options">
+              <label class="choice" for="student">
+                <input id="student" name="role" type="radio" value="student" required>
+                <span>Student</span>
+              </label>
+              <label class="choice" for="employee">
+                <input id="employee" name="role" type="radio" value="employee" required>
+                <span>Employee</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="agree" for="terms">
+              <input id="terms" name="terms" type="checkbox" required>
+              <span>I agree to all the Terms and conditions</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="submit">Signup</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>Already have an account? Use your sign-in page or review the policy links below.</p>
+      <nav aria-label="Footer links">
+        <a href="https://example.com/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>
+        <a href="https://example.com/terms" target="_blank" rel="noopener noreferrer">Terms</a>
+        <a href="https://example.com/support" target="_blank" rel="noopener noreferrer">Support</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
