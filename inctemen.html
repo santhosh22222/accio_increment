@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter App</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        .count-display {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #555;
+            width: 200px;
+            margin: 0 0 20px 0;
+        }
+
+        #error-message {
+            color: #ff4d4d;
+            height: 20px; /* Reserves space to prevent UI shifting */
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 2px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-white {
+            background-color: #fff;
+            color: #000;
+        }
+
+        .btn-white:hover {
+            background-color: #e0e0e0;
+        }
+
+        #clear-btn {
+            background-color: transparent;
+            color: #fff;
+            border: 1px solid #555;
+        }
+
+        #clear-btn:hover {
+            background-color: #222;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Counter using HTML</h1>
+    
+    <div class="count-display">
+        Your Current Count is : <strong id="count-value">0</strong>
+    </div>
+    
+    <hr>
+
+    <div id="error-message"></div>
+
+    <div class="button-container">
+        <button class="btn-white" id="decrement-btn">Decrement</button>
+        <button class="btn-white" id="increment-btn">Increment</button>
+        <button id="clear-btn" style="display: none;">Clear</button>
+    </div>
+
+    <script>
+        // State
+        let count = 0;
+
+        // DOM Elements
+        const countValueEl = document.getElementById('count-value');
+        const errorMessageEl = document.getElementById('error-message');
+        const incrementBtn = document.getElementById('increment-btn');
+        const decrementBtn = document.getElementById('decrement-btn');
+        const clearBtn = document.getElementById('clear-btn');
+
+        // Functions to update UI
+        function updateUI() {
+            countValueEl.textContent = count;
+            
+            // Toggle clear button visibility based on count
+            if (count > 0) {
+                clearBtn.style.display = 'inline-block';
+            } else {
+                clearBtn.style.display = 'none';
+            }
+        }
+
+        // Event Listeners
+        incrementBtn.addEventListener('click', () => {
+            count++;
+            errorMessageEl.textContent = ''; // Clear error if it was active
+            updateUI();
+        });
+
+        decrementBtn.addEventListener('click', () => {
+            if (count > 0) {
+                count--;
+                errorMessageEl.textContent = ''; // Clear error if valid decrement
+                updateUI();
+            } else {
+                errorMessageEl.textContent = 'Error : Cannot go below 0';
+            }
+        });
+
+        clearBtn.addEventListener('click', () => {
+            count = 0;
+            errorMessageEl.textContent = ''; // Clear any existing error
+            updateUI();
+        });
+
+        // Initialize view
+        updateUI();
+    </script>
+</body>
+</html>
